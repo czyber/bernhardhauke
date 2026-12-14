@@ -1,0 +1,214 @@
+:host {
+  display: block;
+  margin-block: 32px;
+  hyphens: none;
+  --bg: #1d1d1c;
+  --surface: #222221;
+  --gray-200: #2e2e2c;
+  --gray-300: #363634;
+  --gray-400: #3c3c39;
+  --gray-500: #555550;
+  --gray-600: #8e8c85;
+  --gray-700: #a6a39c;
+  --gray-900: #bdbbb5;
+  --text: #e3e1db;
+  --hairline: #ffffff24;
+  --font-copy:
+    "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono:
+    "Departure Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
+    monospace;
+  --motion: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sae-fig {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin: 0;
+  padding: 24px 0 20px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sae-fig *,
+.sae-fig *::before,
+.sae-fig *::after {
+  box-sizing: border-box;
+}
+
+/* the sentence, with the one token we follow */
+.sae-fig .tf-sentence {
+  margin: 0 0 18px;
+  font: 400 28px / 1.2 var(--font-copy);
+  color: var(--gray-500);
+}
+
+.sae-fig .tf-ctx {
+  color: var(--gray-700);
+}
+
+.sae-fig .tf-tok {
+  position: relative;
+  color: var(--gray-600);
+  transition: color 0.6s var(--motion);
+}
+
+.sae-fig .tf-tok.is-on {
+  color: var(--text);
+}
+
+.sae-fig .tf-tok::after {
+  content: "";
+  position: absolute;
+  left: 0.22em;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s var(--motion);
+}
+
+.sae-fig .tf-tok.is-on::after {
+  transform: scaleX(1);
+}
+
+/* the model: embedding + 12 blocks on the residual stream */
+.sae-fig .tf-track {
+  position: relative;
+  height: 58px;
+  margin: 0 0 14px;
+}
+
+.sae-fig .tf-line,
+.sae-fig .tf-fill {
+  position: absolute;
+  top: 7px;
+  height: 1px;
+  background: var(--gray-400);
+}
+
+.sae-fig .tf-fill {
+  background: var(--gray-700);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.sae-fig .tf-stations {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sae-fig .tf-st {
+  width: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.sae-fig .tf-box {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--gray-500);
+  background: var(--bg);
+}
+
+.sae-fig .tf-st.is-emb .tf-box {
+  border-radius: 50%;
+}
+
+.sae-fig .tf-st.is-later {
+  opacity: 0.38;
+}
+
+.sae-fig .tf-lab {
+  font: 10px / 12px var(--font-mono);
+  color: var(--gray-600);
+}
+
+.sae-fig .tf-tap {
+  position: absolute;
+  top: 40px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 11px / 14px var(--font-mono);
+  color: var(--text);
+  opacity: 0;
+}
+
+.sae-fig .tf-tap::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 4px;
+  margin: 0 auto 1px;
+  background: var(--gray-700);
+}
+
+/* the activation: 768 dots */
+.sae-fig .tf-grid {
+  display: block;
+  margin: 0 auto;
+}
+
+.sae-fig .tf-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 12px;
+  font: 11px / 16px var(--font-mono);
+  color: var(--gray-600);
+}
+
+.sae-fig .tf-replay {
+  font: inherit;
+  color: var(--gray-700);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.sae-fig .tf-replay:hover {
+  color: var(--text);
+}
+
+.sae-fig .tf-replay:focus-visible {
+  outline: 1px solid var(--gray-700);
+  outline-offset: 3px;
+}
+
+.sae-fig figcaption {
+  margin-top: 18px;
+  font: 16px / 1.5 var(--font-copy);
+  color: var(--gray-900);
+}
+
+@media (max-width: 520px) {
+  .sae-fig .tf-wide {
+    display: none;
+  }
+
+  .sae-fig .tf-sentence {
+    font-size: 24px;
+  }
+
+  .sae-fig .tf-st {
+    width: 16px;
+  }
+
+  .sae-fig .tf-box {
+    width: 12px;
+    height: 12px;
+  }
+
+  .sae-fig .tf-line,
+  .sae-fig .tf-fill {
+    top: 6px;
+  }
+}

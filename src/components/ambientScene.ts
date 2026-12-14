@@ -132,11 +132,11 @@ vec3 shootingStar(vec2 pixel) {
 }
 void main() {
   vec2 uv = gl_FragCoord.xy / resolution;
-  vec2 pixel = uv * viewport;
+  vec2 pixel = vec2(uv.x, 1.0 - uv.y) * viewport;
   // Keep every animated layer outside the measured reading column, including grain.
   float distance = abs(uv.x - readingCenter);
-  // Let stars and grain dissolve across a broad margin, without a visible edge.
-  float feather = 320.0 / viewport.x;
+  // Let stars and grain dissolve across a soft margin without a visible edge.
+  float feather = 180.0 / viewport.x;
   float margin = smoothstep(clearWidth * 0.5, clearWidth * 0.5 + feather, distance);
   float visibility = mix(1.0, margin, reading);
   if (visibility <= 0.0) {
@@ -196,6 +196,8 @@ export function startAmbientScene(canvas: HTMLCanvasElement) {
   let reading = 0;
   let clearWidth = 0;
   let readingCenter = 0.5;
+  let lastWidth = 0;
+  let lastHeight = 0;
   let lost = false;
   let disposed = false;
   let meteorCycle = -1;
@@ -448,12 +450,16 @@ export function startAmbientScene(canvas: HTMLCanvasElement) {
     );
     const width =
       article?.getBoundingClientRect().width ?? Math.min(800, innerWidth - 56);
-    const clearance = article?.matches(".article-page--reading") ? 400 : 240;
+    const clearance = article?.matches(".article-page--reading") ? 80 : 60;
     clearWidth = Math.min(1, (width + clearance) / canvas.clientWidth);
     const bounds = article?.getBoundingClientRect();
     readingCenter = bounds
       ? (bounds.left + bounds.width / 2) / canvas.clientWidth
       : 0.5;
+  }
+
+  function isSkyHidden() {
+    return reading >= 1 && clearWidth >= 1;
   }
 
   function updatePalette() {
@@ -474,6 +480,10 @@ export function startAmbientScene(canvas: HTMLCanvasElement) {
     if (lost || !program) return;
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
+    // Ignore mobile browser toolbar height jitter while scrolling vertically.
+    if (width === lastWidth && Math.abs(height - lastHeight) < 140) return;
+    lastWidth = width;
+    lastHeight = height;
     const scale = Math.min(
       devicePixelRatio || 1,
       1.5,
@@ -486,7 +496,7 @@ export function startAmbientScene(canvas: HTMLCanvasElement) {
     gl!.uniform2f(uniforms.viewport, width, height);
     meteorCycle = -1;
     updateReading();
-    draw();
+    resume();
   }
 
   function draw() {
@@ -504,7 +514,8 @@ export function startAmbientScene(canvas: HTMLCanvasElement) {
 
   function tick(now: number) {
     frame = 0;
-    if (document.hidden || motion.matches || lost || disposed) return;
+    if (document.hidden || motion.matches || lost || disposed || isSkyHidden())
+      return;
     const interval = 1000 / (meteorActive ? 60 : 30);
     if (now - lastFrame >= interval - 1) {
       lastFrame = now;
@@ -518,12 +529,30 @@ export function startAmbientScene(canvas: HTMLCanvasElement) {
     frame = 0;
     lastFrame = performance.now();
     draw();
-    if (!document.hidden && !motion.matches && !lost && !disposed)
+    if (
+      !document.hidden &&
+      !motion.matches &&
+      !lost &&
+      !disposed &&
+      !isSkyHidden()
+    )
       frame = requestAnimationFrame(tick);
   }
+  const hasOpening = Boolean(document.querySelector(".home-opening"));
+  let scrollRaf = 0;
   function scroll() {
-    updateReading();
-    if (motion.matches) draw();
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0;
+      const wasHidden = isSkyHidden();
+      updateReading();
+      if (motion.matches || (wasHidden && !isSkyHidden())) resume();
+      else if (isSkyHidden()) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        draw();
+      }
+    });
   }
   function contextLost(event: Event) {
     event.preventDefault();
@@ -533,6 +562,8 @@ export function startAmbientScene(canvas: HTMLCanvasElement) {
   }
   function contextRestored() {
     lost = false;
+    lastWidth = 0;
+    lastHeight = 0;
     if (initialize()) {
       resize();
       updatePalette();
@@ -543,7 +574,7 @@ export function startAmbientScene(canvas: HTMLCanvasElement) {
   resize();
   updatePalette();
   window.addEventListener("resize", resize);
-  window.addEventListener("scroll", scroll, { passive: true });
+  if (hasOpening) window.addEventListener("scroll", scroll, { passive: true });
   document.addEventListener("visibilitychange", resume);
   motion.addEventListener("change", resume);
   canvas.addEventListener("webglcontextlost", contextLost);
@@ -551,10 +582,12 @@ export function startAmbientScene(canvas: HTMLCanvasElement) {
   resume();
   window.addEventListener("pagehide", (event) => {
     cancelAnimationFrame(frame);
+    cancelAnimationFrame(scrollRaf);
+    scrollRaf = 0;
     if (event.persisted) return;
     disposed = true;
     window.removeEventListener("resize", resize);
-    window.removeEventListener("scroll", scroll);
+    if (hasOpening) window.removeEventListener("scroll", scroll);
     document.removeEventListener("visibilitychange", resume);
     motion.removeEventListener("change", resume);
     gl.deleteBuffer(buffer);

@@ -66,13 +66,6 @@ const date = article.data.pubDate.toLocaleDateString("en", {
       <p class="eyebrow">{date}</p>
       <h1>{article.data.title}</h1>
       <p>{article.data.description}</p>
-      {
-        article.data.tags.length > 0 && (
-          <p class="article-tags">
-            <span>Filed under</span> {article.data.tags.join(" / ")}
-          </p>
-        )
-      }
     </header>
     <div class="prose">
       {isSeptemberLab && <style is:global set:html={septemberLabStyles} />}
@@ -112,6 +105,16 @@ const date = article.data.pubDate.toLocaleDateString("en", {
     import("../../components/ModelDiagram");
   if (document.querySelector("prediction-lab, transformer-record"))
     import("../../components/TransformerLesson");
+  if (document.querySelector("token-to-activation"))
+    import("../../components/TokenToActivation");
+  if (document.querySelector("token-contexts"))
+    import("../../components/TokenContexts");
+  if (document.querySelector("feature-firings"))
+    import("../../components/FeatureFirings");
+  if (document.querySelector("steering-demo"))
+    import("../../components/SteeringDemo");
+  if (document.querySelector("superposition-star"))
+    import("../../components/SuperpositionStar");
 </script>
 
 <style is:global>

@@ -1,0 +1,221 @@
+:host {
+  display: block;
+  margin-block: 48px;
+  hyphens: none;
+  --bg: #1d1d1c;
+  --gray-300: #363634;
+  --gray-400: #3c3c39;
+  --gray-500: #555550;
+  --gray-600: #8e8c85;
+  --gray-700: #a6a39c;
+  --text: #e3e1db;
+  --accent: #c59178;
+  --font-mono:
+    "Departure Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
+    monospace;
+}
+
+.ss-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  padding-block: 36px 34px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-wrap *,
+.ss-wrap *::before,
+.ss-wrap *::after {
+  box-sizing: border-box;
+}
+
+.ss-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: 6px 2px;
+  background: transparent;
+  color: var(--gray-600);
+  font: inherit;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+button:hover {
+  color: var(--text);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+.ss-body {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  align-items: center;
+  gap: 28px 44px;
+}
+
+.ss-svg {
+  display: block;
+  width: 230px;
+  height: 230px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.ss-ring {
+  fill: none;
+  stroke: var(--gray-300);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.ss-axis {
+  stroke: var(--gray-300);
+  stroke-width: 1;
+}
+
+.ss-vec {
+  stroke: var(--gray-500);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.ss-vec.is-input {
+  stroke: var(--gray-700);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.ss-guide {
+  stroke: var(--gray-400);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.ss-sum {
+  stroke: var(--accent);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+}
+
+.ss-label {
+  fill: var(--gray-600);
+  font: 11px / 1 var(--font-mono);
+}
+
+.ss-label.is-hi {
+  fill: var(--text);
+}
+
+.ss-label.is-accent {
+  fill: var(--accent);
+}
+
+.ss-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ss-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 74px;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+}
+
+.ss-name {
+  color: var(--gray-600);
+}
+
+.ss-row.is-active .ss-name {
+  color: var(--text);
+}
+
+.ss-track {
+  position: relative;
+  height: 12px;
+}
+
+.ss-baseline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--gray-300);
+}
+
+.ss-zero {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: 1px;
+  background: var(--gray-500);
+}
+
+.ss-thresh {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  border-left: 1px dashed var(--gray-600);
+}
+
+.ss-bar {
+  position: absolute;
+  top: 3px;
+  height: 6px;
+  background: var(--gray-500);
+}
+
+.ss-row.is-active .ss-bar {
+  background: var(--accent);
+}
+
+.ss-val {
+  text-align: right;
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+
+.ss-row.is-active .ss-val {
+  color: var(--accent);
+}
+
+@media (max-width: 580px) {
+  :host {
+    margin-block: 36px;
+  }
+
+  .ss-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .ss-svg {
+    width: 210px;
+    height: 210px;
+  }
+}
