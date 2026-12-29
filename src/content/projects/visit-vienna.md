@@ -14,7 +14,7 @@ socialImage: "/projects/visit-vienna/og-image.jpg"
 featured: true
 ---
 
-I love those tiny isometric city maps, like the one of San Francisco. So I made one of Vienna.
+I love those tiny isometric city maps, like [the one of San Francisco](https://sf.isopolis.city/). So I made one of Vienna.
 
 If you still remember _The Simpsons: Tapped Out_, that's the feeling I was after: a little city from above, where everybody is up to something. You can explore endlessly and it somehow feels alive.
 
