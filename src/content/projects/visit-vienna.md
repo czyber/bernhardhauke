@@ -127,3 +127,5 @@ Besides that it was a blast. Claude proactively asked if we should test differen
 - **Missing:** the hills (Vienna is flat on this map, and it really isn't) and the shops in many streets.
 
 I want every house to be as close to the real one as possible, but some are still off. If yours is, tap it and choose “Something wrong here?”, and I'll have a look.
+
+_Data: [City of Vienna](https://data.wien.gv.at) (CC BY 4.0), © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors._
