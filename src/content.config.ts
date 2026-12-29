@@ -30,6 +30,7 @@ const projects = defineCollection({
     stack: z.array(z.string()).default([]),
     link: z.url().optional(),
     repo: z.url().optional(),
+    socialImage: z.string().optional(),
     showRepoStars: z.boolean().default(false),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),

@@ -24,7 +24,11 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<BaseLayout title={project.data.title} description={project.data.description}>
+<BaseLayout
+  title={project.data.title}
+  description={project.data.description}
+  image={project.data.socialImage}
+>
   <article class="article-page" data-animate>
     <header class="article-header">
       <a class="back-link" href="/projects/">Projects</a>
@@ -67,3 +71,32 @@ const { Content } = await render(project);
     </div>
   </article>
 </BaseLayout>
+
+<script>
+  if (document.querySelector("city-layers"))
+    import("../../components/CityLayers");
+  if (document.querySelector("image-compare"))
+    import("../../components/ImageCompare");
+  if (document.querySelector("tram-clock"))
+    import("../../components/TramClock");
+  if (document.querySelector("seam-cut")) import("../../components/SeamCut");
+
+  // Moving pictures stand still for visitors who prefer that, with a button to play them.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+    for (const video of document.querySelectorAll<HTMLVideoElement>(
+      ".prose video[autoplay]",
+    )) {
+      video.autoplay = false;
+      video.pause();
+      video.controls = true;
+    }
+</script>
+
+<style is:global>
+  .prose .prose-figure--diagram video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+</style>
